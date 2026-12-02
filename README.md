@@ -2,7 +2,7 @@
 
 Multi-area OSPF lab with a normal area, a stub area, a totally stubby area, and an NSSA, plus an EIGRP domain redistributed into OSPF. The task list comes from a course lab. I configured and verified every step myself and documented the results here.
 
-![Topology](topology.png)
+![Topology](images/topology.png)
 
 **Platform:** GNS3. Routers run IOS 12.4 (R2, R3, R4, R5, R7, R9, R11) and IOS 15.3 (R1, R8). [add the router models from `show version`]
 
