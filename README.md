@@ -56,8 +56,8 @@ router ospf 1
 - R9 has only its own routes and `O*IA 0.0.0.0/0 [110/2]` via R5.
 - R9 is also an ASBR (it redistributes two connected networks). A stub area cannot contain an ASBR, because type 5 LSAs are not allowed in it. As a result, 100.1.90.0 and 200.1.90.0 disappear from R5, R4 and R1.
 
-![R9 totally stubby](images/area3-r9-totally-stub.png)
-![R4 without the routes](images/area3-r4-routes-gone.png)
+![R9 totally stubby](images/R9-totally-stub-routing-table.png)
+![R4 without the routes](images/R4-with-stub-a3.png)
 
 **Note:** Area 3 was temporarily reverted to a normal area while testing Tasks 4 and 5 (see "Problems I hit"), and is totally stubby again in the final configs.
 
@@ -71,10 +71,8 @@ router ospf 1
 ```
 
 - Inside Area 4, R11 shows 150.1.110.110 as `O N2 [110/20]`.
-- On R1, the same route shows as `O E2 [110/20]`. R8 originates it as a type 7 LSA, and the ABR (R4) translates it to type 5.
 
-![R11 N2](images/area4-r11-n2.png)
-![R1 E2](images/area4-r1-e2.png)
+![R11 N2](images/R8-R11-nssa.png)
 
 ### Task 4: NSSA with a default route
 Give Area 4 reachability to the external routes from the backbone.
@@ -89,7 +87,7 @@ router ospf 1
 - R11 and R8 can ping 100.1.90.90 and 200.1.90.90.
 - In R4's exported config this option no longer appears, because Task 5 replaced it (see below).
 
-![Pings from R8 and R11](images/area4-pings.png)
+![Pings from R8 and R11](images/ping-verify-nssa-R8-R11.png)
 
 ### Task 5: Totally NSSA
 Also block inter-area routes into Area 4.
@@ -104,9 +102,9 @@ router ospf 1
 - R4's exported config shows only `area 4 nssa no-summary`. This is the final (totally NSSA) version, and entering the command again replaced the Task 4 option. With `no-summary`, the ABR originates the default route itself as an inter-area route.
 - Pings and traceroutes to 100.1.90.90 and 200.1.90.90 still work (R11, R8, R4, R1, R5, R9).
 
-![R8 totally NSSA](images/area4-r8-totally-nssa.png)
-![R11 totally NSSA](images/area4-r11-totally-nssa.png)
-![Pings](images/area4-totally-nssa-pings.png)
+![R8 totally NSSA](images/R8-totally-nssa.png)
+![R11 totally NSSA](images/R11-totally-nssa.png)
+![Pings](images/ping-verify-totally-nssa.png)
 
 ## Problems I hit
 
