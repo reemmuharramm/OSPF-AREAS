@@ -127,13 +127,6 @@ Success rate is 0 percent (0/5)
 - `no-summary` goes on the ABR only. `stub` and `nssa` must match on every router in the area.
 - An NSSA gets no default route automatically. `default-information-originate`, or `no-summary`, adds one.
 
-## Extras
-[Add each section after you've run it, and delete any you don't.]
-- **Manual summarization:** `area 1 range ...` on R2, with Area 0's table before and after.
-- **MD5 authentication** in area 0, with the symptom of a mismatched key.
-- **E1 against E2** for the EIGRP route, with the metrics at two routers.
-- **Failure test:** remove `stub` on one router in Area 2, and the adjacency drops in `show ip ospf neighbor`.
-
 ## Files
 - `configs/`: running configs for R1, R2, R3, R4, R5, R7, R8, R9 and R11 (R6 and R10 are not included). Final state: Area 2 stub, Area 3 totally stubby, Area 4 totally NSSA. The Task 4 and Task 5 pings were run while Area 3 was a normal area.
 - `images/`: topology and verification screenshots.
