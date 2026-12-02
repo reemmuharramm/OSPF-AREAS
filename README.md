@@ -70,7 +70,7 @@ router ospf 1
  area 4 nssa
 ```
 
-- Inside Area 4, R11 shows 150.1.110.110 as `O N2 [110/20]`.
+- Inside Area 4, R11 shows 150.1.110.110 as `O N2 [110/1]`.
 
 ![R11 N2](images/R8-R11-nssa.png)
 
