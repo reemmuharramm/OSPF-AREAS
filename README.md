@@ -85,9 +85,9 @@ router ospf 1
 
 - R8 and R11 now show `O*N2 0.0.0.0/0 [110/1]`.
 - R11 and R8 can ping 100.1.90.90 and 200.1.90.90.
-- In R4's exported config this option no longer appears, because Task 5 replaced it (see below).
+- In R4's exported config, this option no longer appears because Task 5 replaced it (see below).
 
-![Pings from R8 and R11](images/ping-verify-nssa-R8-R11.png)
+![Pings from R8 and R11](images/ping-verify-nssa-R8-R11-.png)
 
 ### Task 5: Totally NSSA
 Also block inter-area routes into Area 4.
@@ -132,7 +132,7 @@ Success rate is 0 percent (0/5)
 - **Manual summarization:** `area 1 range ...` on R2, with Area 0's table before and after.
 - **MD5 authentication** in area 0, with the symptom of a mismatched key.
 - **E1 against E2** for the EIGRP route, with the metrics at two routers.
-- **Failure test:** remove `stub` on one router in Area 2, and the adjacency drop in `show ip ospf neighbor`.
+- **Failure test:** remove `stub` on one router in Area 2, and the adjacency drops in `show ip ospf neighbor`.
 
 ## Files
 - `configs/`: running configs for R1, R2, R3, R4, R5, R7, R8, R9 and R11 (R6 and R10 are not included). Final state: Area 2 stub, Area 3 totally stubby, Area 4 totally NSSA. The Task 4 and Task 5 pings were run while Area 3 was a normal area.
