@@ -1,5 +1,9 @@
 # OSPF Area Types Lab (GNS3)
 
+## Software used:
+- GNS3
+- SuperPuTTY
+
 Multi-area OSPF lab with a normal area, a stub area, a totally stubby area, and an NSSA, plus an EIGRP domain redistributed into OSPF. The task list comes from a course lab. I configured and verified every step myself and documented the results here.
 
 ![Topology](images/topology.png)
